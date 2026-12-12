@@ -1,99 +1,229 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visualizer Max - Interactive Data Visualizations</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+    <title>Interactive Visualizations - Data Visualization Portfolio</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             padding: 20px;
-            background-color: #f8f9fa;
         }
+        
         .container {
-            max-width: 900px;
+            max-width: 1200px;
             margin: 0 auto;
-            background-color: white;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
+        
         h1 {
             color: #333;
-            margin-bottom: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            font-weight: 700;
         }
+        
         .subtitle {
+            text-align: center;
             color: #666;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
+            font-size: 1.1em;
         }
-        .viz-list {
-            list-style: none;
-            padding: 0;
+        
+        .section {
+            margin-bottom: 50px;
         }
-        .viz-list li {
+        
+        .section-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .viz-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .viz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .viz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .viz-card h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        
+        .viz-card p {
+            color: #666;
+            line-height: 1.6;
             margin-bottom: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-radius: 5px;
-            transition: background-color 0.3s;
+            font-size: 0.95em;
         }
-        .viz-list li:hover {
-            background-color: #e9ecef;
-        }
-        .viz-list a {
+        
+        .viz-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
             text-decoration: none;
-            color: #0d6efd;
-            font-size: 1.2em;
-            font-weight: 500;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
-        .viz-list a:hover {
+        
+        .viz-link:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e9ecef;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
             text-decoration: underline;
         }
-        .viz-description {
-            color: #666;
-            margin-top: 5px;
-            font-size: 0.9em;
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .viz-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🎨 Visualizer Max</h1>
-        <p class="subtitle">Interactive data visualizations using Plotly, PyVis, and NetworkX</p>
+        <h1>📊 Interactive Data Visualizations</h1>
+        <p class="subtitle">Explore various interactive plots created with Plotly and PyVis</p>
         
-        <h2>Available Visualizations</h2>
-        <ul class="viz-list">
-            <li>
-                <a href="3d_plot.html">3D Scatter Plot</a>
-                <p class="viz-description">Interactive 3D scatter plot visualization with rotation and zoom capabilities</p>
-            </li>
-            <li>
-                <a href="index_sized.html">Hierarchical Plot (Sized)</a>
-                <p class="viz-description">Hierarchical data visualization with size-based node representation</p>
-            </li>
-            <li>
-                <a href="skill_graph.html">Skills Network Graph - Version 1</a>
-                <p class="viz-description">Network graph showing skill relationships and connections</p>
-            </li>
-            <li>
-                <a href="skill_graph_v2.html">Skills Network Graph - Version 2</a>
-                <p class="viz-description">Enhanced skills network with improved layout and interactivity</p>
-            </li>
-            <li>
-                <a href="skill_graph_v3.html">Skills Network Graph - Version 3</a>
-                <p class="viz-description">Advanced skills network visualization with clustering features</p>
-            </li>
-            <li>
-                <a href="skill_graph_v4.html">Skills Network Graph - Version 4</a>
-                <p class="viz-description">Latest iteration of skills network with optimized performance</p>
-            </li>
-        </ul>
+        <!-- 3D Scatter Plots Section -->
+        <div class="section">
+            <h2 class="section-title">🎯 3D Scatter Plots <span class="badge">Plotly</span></h2>
+            <div class="viz-grid">
+                <div class="viz-card">
+                    <h3>Job Skills Clusters by Role</h3>
+                    <p>3D visualization showing job skills clustering across Knowledge, Task Ability, and Level dimensions</p>
+                    <a href="3d_scatter_main.html" class="viz-link">View Visualization →</a>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>3D Interactive Plot</h3>
+                    <p>Interactive 3D scatter plot with rotation and zoom capabilities for data exploration</p>
+                    <a href="3d_plot.html" class="viz-link">View Visualization →</a>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Sized 3D Scatter Plot</h3>
+                    <p>Enhanced 3D scatter visualization with variable marker sizes representing additional data dimensions</p>
+                    <a href="index_sized.html" class="viz-link">View Visualization →</a>
+                </div>
+            </div>
+        </div>
         
-        <hr style="margin: 40px 0;">
-        <p style="color: #666; font-size: 0.9em;">
-            <em>Note: This project uses random or mock data points to create quick visualizations for presentations and pitches.</em>
-        </p>
+        <!-- Network Graphs Section -->
+        <div class="section">
+            <h2 class="section-title">🕸️ Network Graphs <span class="badge">PyVis</span></h2>
+            <div class="viz-grid">
+                <div class="viz-card">
+                    <h3>Skill Graph Network (v1)</h3>
+                    <p>Interactive network visualization showing relationships between skills and competencies</p>
+                    <a href="skill_graph.html" class="viz-link">View Visualization →</a>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Skill Graph Network (v2)</h3>
+                    <p>Enhanced skill relationship network with improved layout and clustering algorithms</p>
+                    <a href="skill_graph_v2.html" class="viz-link">View Visualization →</a>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Skill Graph Network (v3)</h3>
+                    <p>Advanced skill network featuring refined node groupings and connection strengths</p>
+                    <a href="skill_graph_v3.html" class="viz-link">View Visualization →</a>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Skill Graph Network (v4)</h3>
+                    <p>Latest iteration of skill network with optimized performance and visual clarity</p>
+                    <a href="skill_graph_v4.html" class="viz-link">View Visualization →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>💡 All visualizations use mock or random data for demonstration purposes</p>
+            <p><a href="https://github.com/phanindra-max/visualizer-max" target="_blank">View on GitHub</a></p>
+        </div>
     </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
 </body>
 </html>
+
