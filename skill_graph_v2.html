@@ -1,17 +1,14 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Skills Network Graph - Version 2 - Visualizer Max</title>
         
             <script src="lib/bindings/utils.js"></script>
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
             <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
             
         
-<center>
-<h1>Skill Graph Network (v2)</h1>
-<p style="color: #666; margin: 10px 0 20px 0;">Enhanced skill relationship network with improved layout and clustering algorithms</p>
-</center>
-
 <!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
 <script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
         <link
@@ -31,6 +28,35 @@
           <h1></h1>
         </center>
         <style type="text/css">
+             body {
+                 background-color: #f8f9fa;
+                 padding: 20px;
+             }
+             .page-header {
+                 background-color: white;
+                 padding: 20px;
+                 margin-bottom: 20px;
+                 border-radius: 5px;
+                 box-shadow: 0 0 5px rgba(0,0,0,0.1);
+             }
+             .home-link {
+                 display: inline-block;
+                 margin-bottom: 10px;
+                 color: #0d6efd;
+                 text-decoration: none;
+             }
+             .home-link:hover {
+                 text-decoration: underline;
+             }
+             .page-header h1 {
+                 margin: 0;
+                 color: #333;
+                 font-size: 1.8em;
+             }
+             .page-header p {
+                 margin: 5px 0 0 0;
+                 color: #666;
+             }
 
              #mynetwork {
                  width: 100%;
@@ -51,11 +77,11 @@
 
 
     <body>
-    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 30px; margin: -8px -8px 20px -8px;">
-        <a href="index.html" style="color: white; text-decoration: none; font-size: 18px; font-weight: 600; font-family: 'Segoe UI', sans-serif; display: inline-flex; align-items: center;">
-            <span style="font-size: 24px; margin-right: 8px;">🏠</span> Home
-        </a>
-    </div>
+        <div class="page-header">
+            <a href="index.html" class="home-link">← Home</a>
+            <h1>Skills Network Graph - Version 2</h1>
+            <p>Enhanced skills network with improved layout and interactivity</p>
+        </div>
         <div class="card" style="width: 100%">
             
             
